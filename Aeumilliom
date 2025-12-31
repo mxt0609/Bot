@@ -1,0 +1,30 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © mtlbiohacker
+
+//@version=6
+indicator("AeumilionV9 Signals", overlay=true)
+
+// === INPUTS UTILISATEUR ===
+ema_fast_len = input.int(20, "EMA Fast")
+ema_slow_len = input.int(50, "EMA Slow")
+rsi_len      = input.int(14, "RSI")
+atr_len      = input.int(14, "ATR")
+
+// === INDICATEURS ===
+ema_fast = ta.ema(close, ema_fast_len)
+ema_slow = ta.ema(close, ema_slow_len)
+rsi_val  = ta.rsi(close, rsi_len)
+atr_val  = ta.highest(high, atr_len) - ta.lowest(low, atr_len)
+
+// === SIGNALS ===
+buy_signal  = ema_fast > ema_slow and rsi_val > 55
+sell_signal = ema_fast < ema_slow and rsi_val < 45
+
+// === AFFICHAGE ===
+plotshape(buy_signal, style=shape.triangleup, location=location.belowbar, color=color.green, size=size.tiny, title="Buy Signal")
+plotshape(sell_signal, style=shape.triangledown, location=location.abovebar, color=color.red, size=size.tiny, title="Sell Signal")
+
+// === PLOT EMA & ATR ===
+plot(ema_fast, color=color.blue, title="EMA Fast")
+plot(ema_slow, color=color.red, title="EMA Slow")
+plot(atr_val, color=color.blue, title="ATR")  // ATR visuel pour référence
